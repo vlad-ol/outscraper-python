@@ -3,6 +3,7 @@ from typing import Union, Tuple, Optional
 
 from .transport import OutscraperTransport
 from .utils import as_list, parse_fields, format_direction_queries
+from .businesses import BusinessesAPI
 
 
 class OutscraperClient(object):
@@ -17,13 +18,12 @@ class OutscraperClient(object):
     '''
 
 
-    def __init__(self, api_key: str, requests_pause: int = 5) -> None:
+    def __init__(self, api_key: str) -> None:
         self._transport = OutscraperTransport(api_key=api_key)
-        self._transport._requests_pause = requests_pause
+        self.businesses = BusinessesAPI(client=self)
 
     def _request(self, method: str, path: str, *, wait_async: bool = False, async_request: bool = False, use_handle_response: bool = True, **kwargs):
-        return self._transport.api_request(
-            method,
+        return self._transport.api_request(method,
             path,
             wait_async=wait_async,
             async_request=async_request,
