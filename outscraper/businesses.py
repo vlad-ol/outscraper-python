@@ -1,7 +1,9 @@
-from typing import Iterator, Optional
+from typing import Iterator, Optional, TYPE_CHECKING
 
-from outscraper.client import OutscraperClient
-from shema.businesses import BusinessFilters, BusinessSearchResult, Business
+from outscraper.shema.businesses import BusinessFilters, BusinessSearchResult, Business
+
+if TYPE_CHECKING:
+    from outscraper import OutscraperClient
 
 
 class BusinessesAPI:
@@ -34,9 +36,7 @@ class BusinessesAPI:
             See: https://app.outscraper.com/api-docs
         '''
 
-        paylaod = business_filters.to_payload() if business_filters else {}
-        paylaod.update({'limit': limit, 'cursor': cursor})
-
+        paylaod = {'limit': limit, 'cursor': cursor, 'filters': business_filters.to_payload() if business_filters else {}}
         data = self._client._request('POST', '/businesses', json=paylaod).json()
         return BusinessSearchResult(
             items=[Business.from_dict(i) for i in data['items']],

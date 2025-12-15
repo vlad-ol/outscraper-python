@@ -30,7 +30,7 @@ class BusinessFilters:
     unique_domain: Optional[bool] = None
 
     # LOCATION
-    country_code: Optional[str] = None
+    country: Optional[str] = None
     states: List[str] = field(default_factory=list)
     cities: List[str] = field(default_factory=list)
     counties: List[str] = field(default_factory=list)
